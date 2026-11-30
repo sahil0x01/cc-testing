@@ -200,6 +200,10 @@ h1 {
   background: var(--accent-dark);
 }
 
+.btn-primary:active {
+  background: #1f357a;
+}
+
 .btn-danger {
   color: var(--danger);
 }
@@ -221,6 +225,10 @@ h1 {
   gap: 0.6rem;
   padding: 0.6rem 0;
   border-bottom: 3px dashed rgba(27, 27, 47, 0.28);
+}
+
+.todo:hover {
+  background: rgba(27, 27, 47, 0.04);
 }
 
 /* Set by applyFilter() on the last row that is currently visible. */
