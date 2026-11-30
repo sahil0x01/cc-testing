@@ -17,6 +17,70 @@ webfonts or image files to load.
 └── README.md      # This file
 ```
 
+## Architecture
+
+```mermaid
+flowchart TD
+    subgraph User["User"]
+        A1[Type & Add]
+        A2[Search / Clear]
+        A3[Sort select]
+        A4[Click checkbox]
+        A5[Click Edit]
+        A6[Click Delete]
+        A7[Click Clear all]
+    end
+
+    subgraph UI["Browser UI (DOM)"]
+        B1["#new-todo-form + input"]
+        B2["#search-input + #search-clear"]
+        B3["#sort-select"]
+        B4["#todo-list"]
+        B5["#empty-state / #todo-count"]
+        B6["#clear-all"]
+    end
+
+    subgraph App["app.js (IIFE)"]
+        C1["addTodo(text)"]
+        C2["setQuery(value) / applyFilter()"]
+        C3["setSort(value) / sortedTodos()"]
+        C4["toggleTodo(id)"]
+        C5["renderItem(todo) / render()"]
+        C6["updateTodo(id, text)"]
+        C7["deleteTodo(id)"]
+        C8["clearAllTodos()"]
+    end
+
+    subgraph Storage["localStorage"]
+        D1["todos (JSON array)"]
+        D2["todos-sort (sort mode)"]
+    end
+
+    A1 -->|submit| B1 --> C1
+    A2 -->|input / click| B2 --> C2
+    A3 -->|change| B3 --> C3
+    A4 -->|change| B4 --> C4
+    A5 -->|click| B4 --> C5 --> C6
+    A6 -->|click| B4 --> C7
+    A7 -->|click| B6 --> C8
+
+    C1 -->|save()| D1
+    C3 -->|saveSort()| D2
+    C4 -->|save()| D1
+    C6 -->|save()| D1
+    C7 -->|save()| D1
+    C8 -->|save()| D1
+
+    D1 -->|load()| C5
+    D2 -->|loadSort()| C3
+
+    C5 --> B4
+    C5 --> B5
+    C2 --> B4
+    C2 --> B5
+    C3 --> B4
+```
+
 ## Technology Stack
 
 - **Language** – Plain ES5 JavaScript (IIFE pattern, no transpilation)
