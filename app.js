@@ -449,8 +449,9 @@
   // already typing in an input, textarea, or select.
   document.addEventListener('keydown', function (event) {
     if (event.key === '/') {
-      var tag = document.activeElement && document.activeElement.tagName;
-      if (tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT' && !document.activeElement.isContentEditable) {
+      var el = document.activeElement;
+      if (!el) return;
+      if (el.tagName !== 'INPUT' && el.tagName !== 'TEXTAREA' && el.tagName !== 'SELECT' && !el.isContentEditable) {
         event.preventDefault();
         searchInput.focus();
       }
