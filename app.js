@@ -17,6 +17,9 @@
   var emptyState = document.getElementById('empty-state');
   var countEl = document.getElementById('todo-count');
   var clearAllButton = document.getElementById('clear-all');
+  var progressBar = document.getElementById('progress-bar');
+  var progressFill = document.getElementById('progress-fill');
+  var progressLabel = document.getElementById('progress-label');
 
   // The todo being edited, or null when no row is in edit mode.
   var editingId = null;
