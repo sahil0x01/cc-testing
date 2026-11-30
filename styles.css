@@ -65,14 +65,32 @@ body {
   box-shadow: 8px 8px 0 var(--ink);
 }
 
-h1 {
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   margin: 0 0 1.25rem;
   padding-bottom: 0.6rem;
   border-bottom: 3px solid var(--ink);
+}
+
+.app-header h1 {
+  margin: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+h1 {
   font-size: 1.35rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   text-shadow: 3px 3px 0 rgba(27, 27, 47, 0.18);
+}
+
+.theme-toggle {
+  font-size: 1.2rem;
+  line-height: 1;
+  padding: 0.2rem 0.45rem;
 }
 
 .progress-bar {
@@ -385,6 +403,83 @@ h1 {
     padding-right: 1.9rem;
     background-position: right 0.4rem center;
   }
+}
+
+/* ---------- dark theme overrides ---------- */
+
+.dark body {
+  background-image: conic-gradient(
+    rgba(224, 220, 200, 0.08) 25%,
+    transparent 0 50%,
+    rgba(224, 220, 200, 0.08) 0 75%,
+    transparent 0
+  );
+}
+
+.dark h1 {
+  text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.4);
+}
+
+.dark .progress-bar {
+  box-shadow: inset 3px 3px 0 rgba(0, 0, 0, 0.3);
+}
+
+.dark .progress-label {
+  text-shadow:
+     1px  0px 0 var(--panel),
+    -1px  0px 0 var(--panel),
+     0px  1px 0 var(--panel),
+     0px -1px 0 var(--panel);
+}
+
+.dark .sort-select {
+  box-shadow: inset 3px 3px 0 rgba(0, 0, 0, 0.3);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='4' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h7v1h-7zM1 1h5v1h-5zM2 2h3v1h-3zM3 3h1v1h-1z' fill='%23e0dcc8'/%3E%3C/svg%3E");
+}
+
+.dark .sort-select:hover {
+  background-color: #2a2a4a;
+}
+
+.dark .sort-select:focus {
+  background-color: #2a2a4a;
+}
+
+.dark .new-todo-input,
+.dark .edit-input,
+.dark .search-input {
+  box-shadow: inset 3px 3px 0 rgba(0, 0, 0, 0.3);
+}
+
+.dark .new-todo-input:focus,
+.dark .edit-input:focus,
+.dark .search-input:focus {
+  background: #2a2a4a;
+}
+
+.dark .btn:hover {
+  background: #2a2a4a;
+}
+
+.dark .btn-primary:active {
+  background: #3a5a8a;
+}
+
+.dark .todo {
+  border-bottom-color: rgba(224, 220, 200, 0.2);
+}
+
+.dark .todo:hover {
+  background: rgba(224, 220, 200, 0.06);
+}
+
+.dark .todo-checkbox {
+  box-shadow: inset 3px 3px 0 rgba(0, 0, 0, 0.3);
+}
+
+.dark .todo-checkbox:checked {
+  background-color: var(--panel);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='5' height='5' shape-rendering='crispEdges'%3E%3Cpath d='M4 0h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM0 3h3v1h-3zM0 4h2v1h-2z' fill='%23e0dcc8'/%3E%3C/svg%3E");
 }
 
 [hidden] {

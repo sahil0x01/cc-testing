@@ -21,6 +21,43 @@
   var progressFill = document.getElementById('progress-fill');
   var progressLabel = document.getElementById('progress-label');
 
+  /* ---------- theme ---------- */
+
+  var THEME_KEY = 'cc-testing-theme';
+
+  function loadTheme() {
+    try {
+      return window.localStorage.getItem(THEME_KEY) || 'light';
+    } catch (err) {
+      return 'light';
+    }
+  }
+
+  function saveTheme(theme) {
+    try {
+      window.localStorage.setItem(THEME_KEY, theme);
+    } catch (err) {}
+  }
+
+  function applyTheme(theme) {
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+    var btn = document.getElementById('theme-toggle');
+    if (btn) {
+      btn.textContent = theme === 'dark' ? '\u2600' : '\uD83C\uDF19';
+      btn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    }
+  }
+
+  function toggleTheme() {
+    var current = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+    var next = current === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    saveTheme(next);
+  }
+
+  var theme = loadTheme();
+  applyTheme(theme);
+
   // The todo being edited, or null when no row is in edit mode.
   var editingId = null;
   // Unsaved edit text, kept across the re-render caused by any other action.
@@ -463,6 +500,8 @@
   });
 
   clearAllButton.addEventListener('click', clearAllTodos);
+
+  document.getElementById('theme-toggle').addEventListener('click', toggleTheme);
 
   // Pressing / anywhere on the page focuses the search box, unless the user is
   // already typing in an input, textarea, or select.
