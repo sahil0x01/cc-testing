@@ -9,6 +9,17 @@
   --outline: var(--accent);
 }
 
+:root.dark {
+  --ink: #e0dcc8;
+  --paper: #1b1b2f;
+  --panel: #252545;
+  --muted: #9d99ab;
+  --accent: #7c9cf0;
+  --accent-dark: #5a7ad0;
+  --danger: #f97066;
+  --outline: var(--accent);
+}
+
 *,
 *::before,
 *::after {
