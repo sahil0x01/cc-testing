@@ -31,6 +31,8 @@ python3 -m http.server 8000   # then visit http://localhost:8000
   it, Escape in the box does the same, and the status line reports how many rows
   are showing. Adding a todo that does not match the active filter clears the
   filter so the new row is never invisible.
+- Slash-focus: pressing `/` anywhere on the page focuses the search box, unless
+  you are already typing in an input. No need to reach for the mouse.
 - Sort: the Sort menu orders the list by creation date (newest or oldest first)
   or last-updated date (newest or oldest first). Every todo stores when it was
   created and when it was last changed (text edits and done/undone toggles bump
