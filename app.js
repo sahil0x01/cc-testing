@@ -17,6 +17,9 @@
   var emptyState = document.getElementById('empty-state');
   var countEl = document.getElementById('todo-count');
   var clearAllButton = document.getElementById('clear-all');
+  var progressBar = document.getElementById('progress-bar');
+  var progressFill = document.getElementById('progress-fill');
+  var progressLabel = document.getElementById('progress-label');
 
   // The todo being edited, or null when no row is in edit mode.
   var editingId = null;
@@ -159,6 +162,21 @@
   function stopEditing() {
     editingId = null;
     editDraft = null;
+  }
+
+  /* ---------- progress ---------- */
+
+  function updateProgress() {
+    var total = todos.length;
+    var done = 0;
+    for (var i = 0; i < todos.length; i++) {
+      if (todos[i].done) done++;
+    }
+    var pct = total === 0 ? 0 : Math.round(done / total * 100);
+    progressFill.style.width = pct + '%';
+    progressLabel.textContent = done + ' of ' + total + ' done';
+    progressBar.setAttribute('aria-valuemax', '' + total);
+    progressBar.setAttribute('aria-valuenow', '' + done);
   }
 
   // Wipes the whole list, filter or not, after an explicit confirmation.
@@ -382,6 +400,7 @@
     sortedTodos().forEach(function (todo) {
       list.appendChild(renderItem(todo));
     });
+    updateProgress();
     applyFilter();
 
     if (editingId) {
