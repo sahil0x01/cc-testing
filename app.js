@@ -175,7 +175,6 @@
     var pct = total === 0 ? 0 : Math.round(done / total * 100);
     progressFill.style.width = pct + '%';
     progressLabel.textContent = done + ' of ' + total + ' done';
-    progressBar.setAttribute('aria-valuemin', '0');
     progressBar.setAttribute('aria-valuemax', '' + total);
     progressBar.setAttribute('aria-valuenow', '' + done);
   }
