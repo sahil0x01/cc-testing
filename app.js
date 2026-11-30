@@ -164,6 +164,22 @@
     editDraft = null;
   }
 
+  /* ---------- progress ---------- */
+
+  function updateProgress() {
+    var total = todos.length;
+    var done = 0;
+    for (var i = 0; i < todos.length; i++) {
+      if (todos[i].done) done++;
+    }
+    var pct = total === 0 ? 0 : Math.round(done / total * 100);
+    progressFill.style.width = pct + '%';
+    progressLabel.textContent = done + ' of ' + total + ' done';
+    progressBar.setAttribute('aria-valuemin', '0');
+    progressBar.setAttribute('aria-valuemax', '' + total);
+    progressBar.setAttribute('aria-valuenow', '' + done);
+  }
+
   // Wipes the whole list, filter or not, after an explicit confirmation.
   function clearAllTodos() {
     if (todos.length === 0) return false;
@@ -385,6 +401,7 @@
     sortedTodos().forEach(function (todo) {
       list.appendChild(renderItem(todo));
     });
+    updateProgress();
     applyFilter();
 
     if (editingId) {
