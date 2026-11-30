@@ -445,6 +445,18 @@
 
   clearAllButton.addEventListener('click', clearAllTodos);
 
+  // Pressing / anywhere on the page focuses the search box, unless the user is
+  // already typing in an input, textarea, or select.
+  document.addEventListener('keydown', function (event) {
+    if (event.key === '/') {
+      var tag = document.activeElement && document.activeElement.tagName;
+      if (tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT' && !document.activeElement.isContentEditable) {
+        event.preventDefault();
+        searchInput.focus();
+      }
+    }
+  });
+
   // Reflect the stored sort mode in the select before the first render.
   sortSelect.value = sort;
   render();
