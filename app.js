@@ -21,6 +21,9 @@
   var progressFill = document.getElementById('progress-fill');
   var progressLabel = document.getElementById('progress-label');
 
+  // Override the h1 text to indicate this is the BROKEN variant.
+  document.querySelector('.app-header h1').textContent = 'Prefill Todos BROKEN';
+
   /* ---------- theme ---------- */
 
   var THEME_KEY = 'cc-testing-theme';
