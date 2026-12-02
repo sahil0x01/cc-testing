@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pricing — Todos C2</title>
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <main class="app pricing">
+      <div class="pricing-header">
+        <h1>Choose your plan</h1>
+        <p>Simple, transparent pricing for teams of every size.</p>
+      </div>
+
+      <div class="toggle-wrap">
+        <span id="label-monthly" class="active-label">Monthly</span>
+        <div id="billing-toggle" class="toggle-track" role="switch" aria-checked="false" aria-label="Toggle yearly billing" tabindex="0">
+          <div class="toggle-knob"></div>
+        </div>
+        <span id="label-yearly">Yearly</span>
+        <span id="yearly-discount" class="toggle-discount">Save up to 17%</span>
+      </div>
+
+      <div id="cards" class="cards"></div>
+
+      <div class="pricing-nav">
+        <a href="../index.html">&larr; Back to app</a>
+      </div>
+    </main>
+
+    <script src="pricing.js"></script>
+    <script>
+      (function () {
+        'use strict';
+
+        var cardsEl = document.getElementById('cards');
+        var toggle = document.getElementById('billing-toggle');
+        var labelMonthly = document.getElementById('label-monthly');
+        var labelYearly = document.getElementById('label-yearly');
+        var discountEl = document.getElementById('yearly-discount');
+        var billing = 'monthly';
+
+        function renderPrices() {
+          var plans = computePrices(billing);
+          cardsEl.textContent = '';
+
+          plans.forEach(function (plan, i) {
+            var card = document.createElement('div');
+            card.className = 'card' + (i === 1 ? ' featured' : '');
+
+            var name = document.createElement('div');
+            name.className = 'card-name';
+            name.textContent = plan.name;
+
+            var price = document.createElement('div');
+            price.className = 'card-price';
+            price.textContent = '$' + plan.price;
+            var period = document.createElement('span');
+            period.className = 'card-price-period';
+            period.textContent = plan.periodLabel;
+            price.appendChild(period);
+
+            var desc = document.createElement('p');
+            desc.className = 'card-desc';
+            desc.textContent = plan.desc;
+
+            var list = document.createElement('ul');
+            list.className = 'card-features';
+            plan.features.forEach(function (feature) {
+              var li = document.createElement('li');
+              li.textContent = feature;
+              list.appendChild(li);
+            });
+
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'btn' + (i === 1 ? ' btn-primary' : '');
+            btn.textContent = plan.price === 0 ? 'Get started' : 'Subscribe to ' + plan.name;
+
+            card.appendChild(name);
+            card.appendChild(price);
+            if (plan.yearlySavings) {
+              var savings = document.createElement('div');
+              savings.className = 'toggle-discount';
+              savings.style.marginBottom = '0.5rem';
+              savings.textContent = plan.yearlySavings;
+              card.appendChild(savings);
+            }
+            card.appendChild(desc);
+            card.appendChild(list);
+            card.appendChild(btn);
+            cardsEl.appendChild(card);
+          });
+
+          labelMonthly.classList.toggle('active-label', billing === 'monthly');
+          labelYearly.classList.toggle('active-label', billing === 'yearly');
+          toggle.classList.toggle('yearly', billing === 'yearly');
+          toggle.setAttribute('aria-checked', billing === 'yearly');
+          discountEl.hidden = billing !== 'yearly';
+        }
+
+        function toggleBilling() {
+          billing = billing === 'monthly' ? 'yearly' : 'monthly';
+          renderPrices();
+        }
+
+        toggle.addEventListener('click', toggleBilling);
+        toggle.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggleBilling();
+          }
+        });
+
+        renderPrices();
+      })();
+    </script>
+  </body>
+</html>
