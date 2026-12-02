@@ -371,6 +371,20 @@ h1 {
   text-align: center;
 }
 
+.footer-link {
+  color: var(--accent);
+  text-decoration: underline 2px;
+  text-underline-offset: 3px;
+}
+
+.footer-link:hover {
+  color: var(--ink);
+}
+
+.dark .footer-link:hover {
+  color: var(--paper);
+}
+
 /* Footer row holding the destructive bulk action. */
 .bulk {
   display: flex;
